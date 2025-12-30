@@ -1,0 +1,63 @@
+{
+  "name": "memobirdsdk",
+  "version": "1.0.0",
+  "description": "TypeScript SDK for Memobird (咕咕机) thermal printer API",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:examples": "tsc -p tsconfig.examples.json",
+    "prepublishOnly": "npm run build",
+    "test": "npm run build && npm run build:examples && node examples/test.js",
+    "example:basic": "npm run build && npm run build:examples && node examples/basic-usage.js",
+    "example:text": "npm run build && npm run build:examples && node examples/print-text.js",
+    "example:image": "npm run build && npm run build:examples && node examples/print-image.js",
+    "example:advanced": "npm run build && npm run build:examples && node examples/advanced.js"
+  },
+  "keywords": [
+    "memobird",
+    "thermal-printer",
+    "printer",
+    "sdk",
+    "gugumachine",
+    "iot",
+    "typescript",
+    "api-client"
+  ],
+  "author": "",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/memobirdsdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/memobirdsdk/issues"
+  },
+  "homepage": "https://github.com/yourusername/memobirdsdk#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "got": "^14.6.5",
+    "iconv-lite": "^0.6.3"
+  },
+  "devDependencies": {
+    "@types/dotenv": "^6.1.1",
+    "@types/node": "^20.19.27",
+    "typescript": "5.3"
+  }
+}
